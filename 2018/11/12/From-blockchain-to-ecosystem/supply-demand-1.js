@@ -2,20 +2,19 @@ var price = 10000;
 var itemcount = 0;
 
 var data = [];
-var scale = Math.min(window.devicePixelRatio, 2.5);
 
 var container = d3.select('div#colorbox1');
 var svg = container
 	.classed("svg-container", true) //container class to make it responsive
 	.append("svg")
 	.attr("preserveAspectRatio", "xMinYMin meet")
-	.attr("viewBox", "0 0 " + 600/scale + " " + 400/scale)
+	.attr("viewBox", "0 0 600 400")
 	.classed("svg-content-responsive", true);
 
 
 var	margin = {right: 50, left: 50},
-	width = (svg.node().getBoundingClientRect().width)/2 - margin.left/2,
-	height = svg.node().getBoundingClientRect().height;
+	width = 275,
+	height = 400;
 
 var x = d3.scaleLinear()
     .domain([0, 100])
@@ -36,8 +35,8 @@ slider.append("line")
     .attr("class", "track-overlay")
     .call(d3.drag()
         .on("start.interrupt", function() { slider.interrupt(); })
-        .on("start drag", function() { hue(x.invert(d3.event.x)); })
-        .on("end", function() { reset(x.invert(d3.event.x)) }));
+        .on("start drag", function(event) { hue(x.invert(event.x)); })
+        .on("end", function(event) { reset(x.invert(event.x)) }));
 
 slider.insert("g", ".track-overlay")
     .attr("class", "ticks")
@@ -99,9 +98,9 @@ function plotData() {
 	svg.select(".line")   // change the line
 		.attr("d", valueline(data));
 	svg.select(".x.axis") // change the x axis
-	    .call(xaxis);
+	    .call(d3.axisBottom(xaxis));
 	svg.select(".y.axis") // change the y axis
-	    .call(yaxis);
+	    .call(d3.axisLeft(yaxis));
 }
 
 // Add the valueline path.
@@ -114,9 +113,11 @@ svg.append("path")
 // Add the X Axis
 svg.append("g")
 	.attr("transform", "translate(0," + (height-100) + ")")
+	.attr("class", "x axis")
 	.call(d3.axisBottom(xaxis));
 
 // Add the Y Axis
 svg.append("g")
 	.attr("transform", "translate(50," + 0 + ")")
+	.attr("class", "y axis")
 	.call(d3.axisLeft(yaxis));

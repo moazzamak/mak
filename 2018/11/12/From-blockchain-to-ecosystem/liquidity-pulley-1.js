@@ -2,20 +2,19 @@ var price = 10000;
 var itemcount = 0;
 
 var data2 = [];
-var scale = Math.min(window.devicePixelRatio, 2.5);
 
 var container2 = d3.select('div#colorbox2');
 var svg2 = container2
 	.classed("svg-container", true) //container class to make it responsive
 	.append("svg")
 	.attr("preserveAspectRatio", "xMinYMin meet")
-	.attr("viewBox", "0 0 " + 600/scale + " " + 400/scale)
+	.attr("viewBox", "0 0 600 400")
 	.classed("svg-content-responsive", true);
 
 
 var	margin = {right: 50, left: 50},
-	width = (svg2.node().getBoundingClientRect().width)/2 - margin.left/2,
-	height = svg2.node().getBoundingClientRect().height;
+	width = 275,
+	height = 400;
 
 var x = d3.scaleLinear()
     .domain([0, 100])
@@ -36,8 +35,8 @@ slider2.append("line")
     .attr("class", "track-overlay")
     .call(d3.drag()
         .on("start.interrupt", function() { slider2.interrupt(); })
-        .on("start drag", function() { hue2(x.invert(d3.event.x)); })
-        .on("end", function() { reset2(x.invert(d3.event.x)) }));
+        .on("start drag", function(event) { hue2(x.invert(event.x)); })
+        .on("end", function(event) { reset2(x.invert(event.x)) }));
 
 slider2.insert("g", ".track-overlay")
     .attr("class", "ticks")
@@ -99,14 +98,14 @@ function plotData2() {
 	svg2.select(".line")   // change the line
 		.attr("d", valueline2(data2));
 	svg2.select(".x.axis") // change the x axis
-	    .call(xaxis2);
+	    .call(d3.axisBottom(xaxis2));
 	svg2.select(".y.axis") // change the y axis
-	    .call(yaxis2);
+	    .call(d3.axisLeft(yaxis2));
 }
 
 // Add the valueline path.
 svg2.append("path")
-	.data([data])
+	.data([data2])
 	.attr("class", "line")
 	.attr("transform", "translate(0," + 0 + ")")
 	.attr("d", valueline2);
@@ -114,9 +113,11 @@ svg2.append("path")
 // Add the X Axis
 svg2.append("g")
 	.attr("transform", "translate(0," + (height-100) + ")")
+	.attr("class", "x axis")
 	.call(d3.axisBottom(xaxis2));
 
 // Add the Y Axis
 svg2.append("g")
 	.attr("transform", "translate(50," + 0 + ")")
+	.attr("class", "y axis")
 	.call(d3.axisLeft(yaxis2));

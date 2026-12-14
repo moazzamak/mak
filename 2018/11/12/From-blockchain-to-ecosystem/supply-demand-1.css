@@ -1,18 +1,5 @@
-.svg-container {
-	display: flex;
-	flex-direction: column;
-    position: relative;
-    width: 100%;
-    padding-top: 70%;
-    vertical-align: top;
-    overflow: hidden;
-}
-.svg-content-responsive {
-    display: inline-block;
-    position: absolute;
-    top: 10px;
-    left: 0;
-}
+body { margin: 0; }
+.svg-content-responsive { display: block; width: 100%; height: auto; }
 .ticks {
   font: 10px sans-serif;
 }
