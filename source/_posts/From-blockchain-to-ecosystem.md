@@ -43,21 +43,11 @@ Markets are a place for people to buy or sell assets and determine a price value
 
 The act of bidding and accepting bids to determine a price for an asset can be seen as a tug of war contest between the buyer and the seller since the buyer is incentivized to bid the lowest possible price while the seller is inclined to take the highest possible price. One assumption that we are making in this process is that both the buyer and seller are inclined to make the trade and therefore some price will be determined for the asset at all times. If there are more sellers than buyers for a particular asset in the market then the price of the asset decreases until a balance between sellers and buyers is reached. 
 
-![](bulls-vs-bears.jpeg)
+![](/2018/11/12/From-blockchain-to-ecosystem/bulls-vs-bears.jpeg)
 
-{% demo Example-Supply-Demand %}
-<intro>
-  <span style="color:#333">An example of how supply and demand affects price. Drag the slider to shift the balance between buys and sells.</span>
-</intro>
+<span style="color:#333">An example of how supply and demand affects price. Drag the slider to shift the balance between buys and sells.</span>
 
-<template>
-  <script src="https://d3js.org/d3.v5.min.js"></script>
-  <div id="colorbox1"></div>
-
-<script src="./supply-demand-1.js"></script>
-<link rel="stylesheet" type="text/css" href="./supply-demand-1.css">
-</template>
-{% enddemo %}
+<iframe sandbox="allow-scripts" title="Example-Supply-Demand" src="/mak/2018/11/12/From-blockchain-to-ecosystem/Example-Supply-Demand.html" style="width:100%;max-width:600px;aspect-ratio:3/2;border:0;display:block"></iframe>
 
 Another thing about markets that is of interest to us is that the price of an asset grows exponentially over time and finally slows down as the market adoption reaches final peak. This is because demand for assets increases through word of mouth and the more people that know about some asset the faster others will learn about it and participate in trading it. The available amount of the asset that can be traded on the market is called liquidity. Assets with low liquidity are volatile because even small orders can change the price significantly whereas assets with high liquidity are less volatile since it takes large orders to move the price by the same amount.
 
@@ -95,24 +85,14 @@ Since the premined amount is being used directly in a liquidity gate it provides
 
 This entire operation of making a cross chain transfer can be thought of in the same metaphor of tug of war. Only this time the buyer is pulling a rope tied to a pulley system lifting a weight and the seller party is replaced by a weight that changes based on it's height from the bottom according to required formula. 
 
-![](bulls-pulleys.jpeg)
+![](/2018/11/12/From-blockchain-to-ecosystem/bulls-pulleys.jpeg)
 
 ## Stable Coins using Liquidity Gates
 As discussed earlier we know that regular assets follow exponential price growth and therefore an exponential price change formula can be applied in a liquidity gate to mimic traditional markets and exchanges. However the more interesting thing that a liquidity gate allows is creation of stable assets using a logarithmic formula. The logarithmic formula takes advantage of the log(x) function which increases quickly when x is small and slows down the percentage rate of increase when x is large. What this enables is creating an asset that allows early investors to get high rewards similar to traditional assets but without allowing them to manipulate price significantly when adoption increases. Finally by splitting up the initial premined supply and opening up multiple liquidity gates with different cryptocurrency assets, even with fiat pegged stable coins, using the logarithmic formula the volatility of the newly created bridge coin can be reduced and it can become a stable asset much early in it's adoption phase. 
 
-{% demo Example-Log-Like %}
-<intro>
-  <span style="color:#333">Growth of a log-like formula for price prediction. The price increases rapidly initially but becomes more and more stable as more tokens are sold or utilized. Drawback is that the return on investment has a maximum limit and the creators of such a formula have to select a balance between stability vs return on investment for early investors. In practice the formula can be setup to fully mature at 10 times the maximum expected market cap of the project which will ensure room for growth while still providing limited stability.</span>
-</intro>
+<span style="color:#333">Growth of a log-like formula for price prediction. The price increases rapidly initially but becomes more and more stable as more tokens are sold or utilized. Drawback is that the return on investment has a maximum limit and the creators of such a formula have to select a balance between stability vs return on investment for early investors. In practice the formula can be setup to fully mature at 10 times the maximum expected market cap of the project which will ensure room for growth while still providing limited stability.</span>
 
-<template>
-  <script src="https://d3js.org/d3.v5.min.js"></script>
-  <div id="colorbox2"></div>
-
-<script src="./liquidity-pulley-1.js"></script>
-<link rel="stylesheet" type="text/css" href="./supply-demand-1.css">
-</template>
-{% enddemo %}
+<iframe sandbox="allow-scripts" title="Example-Log-Like" src="/mak/2018/11/12/From-blockchain-to-ecosystem/Example-Log-Like.html" style="width:100%;max-width:600px;aspect-ratio:3/2;border:0;display:block"></iframe>
 
 ## Conclusion
 In conclusion the Ark Ecosystem is a prominent contender for the crown of being the most dominant protocol for future cryptocurrencies. Additionally Liquidity Gates are a promising approach to solve decentralized price discovery and can be implemented as part of the Ark base protocol so that the entire Ark Ecosystem can utilize them. This will ensure that the Ark Ecosystem can grow with demand and is not hampered by issues in getting bridgechain tokens getting listed on exchanges for a hefty price. Finally the logarithmic price discovery formula can be used to create stable assets unlike those that were available before and it can solve problems currently facing cryptocurrency adoption. Finally I would like to thank you for taking the time to read this article and I would like to ask you to contribute to the cryptocurrency movement and help improve the world.

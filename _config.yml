@@ -27,6 +27,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - "2018/11/12/From-blockchain-to-ecosystem/**"
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -82,3 +83,22 @@ deploy:
   repo: git@github.com:moazzamak/mak.git
   branch: gh-pages
   message:
+
+theme_config:
+  nav:
+    home: /
+    about: /2016/08/29/mak/
+    articles: /archives/
+  social_links:
+    - icon: github
+      link: https://github.com/moazzamak
+    - icon: linkedin
+      link: https://www.linkedin.com/in/moazzamak/
+    - icon: twitter
+      link: https://www.twitter.com/moazzamak
+  cdn:
+    enable: false
+
+# Serve the published Cactus CSS from source/css without a Stylus build step.
+ignore:
+  - "**/*.styl"
